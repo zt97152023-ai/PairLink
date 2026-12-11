@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="PairLink：通过浏览器 WebRTC 点对点传输文件，不经过上传服务器。">
+  <title>PairLink · 文件直传</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="PairLink 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>PairLink</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="secure-chip"><span class="chip-dot"></span>端到端直连</span>
+        <span class="topbar-note">浏览器内完成 · 不落盘</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BROWSER TO BROWSER</p>
+          <h1>两台电脑，<br><em>直接传</em>文件。</h1>
+          <p class="hero-lede">打开同一个链接，用一组连接码把两台设备配对。文件通过加密的 WebRTC 数据通道直达对方，不经过上传服务器。</p>
+          <div class="hero-points" aria-label="产品特点">
+            <span><b>01</b> 不限格式</span>
+            <span><b>02</b> 连接后再传</span>
+            <span><b>03</b> 传完即释放</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit-center"><span class="orbit-arrow">↗</span><small>DIRECT<br>LINK</small></div>
+          <span class="orbit-node node-a">A</span>
+          <span class="orbit-node node-b">B</span>
+          <span class="orbit-spark spark-a"></span><span class="orbit-spark spark-b"></span>
+        </div>
+      </section>
+
+      <section class="status-bar" aria-live="polite">
+        <div class="status-left"><span id="statusDot" class="status-dot idle"></span><span id="statusText">尚未连接</span></div>
+        <div id="statusDetail" class="status-detail">先在任意一台设备上创建连接</div>
+        <button id="resetBtn" class="text-button" type="button">重置连接</button>
+      </section>
+
+      <section class="pair-grid" aria-label="连接配对">
+        <article class="flow-card initiator-card">
+          <div class="card-heading">
+            <span class="step-number">01</span>
+            <div><p class="card-kicker">发起方 · 电脑 A</p><h2>创建一把钥匙</h2></div>
+          </div>
+          <p class="card-description">点击生成连接码，把它发给另一台电脑。对方完成回应后，把回应码粘贴回来。</p>
+          <button id="createOfferBtn" class="primary-button" type="button"><span>创建连接码</span><span class="button-arrow">↗</span></button>
+          <label class="field-label" for="offerOutput">发送这段码给电脑 B</label>
+          <div class="code-wrap"><textarea id="offerOutput" class="code-field" rows="4" readonly placeholder="点击上面的按钮生成连接码"></textarea><button id="copyOfferBtn" class="copy-button" type="button" disabled>复制</button></div>
+          <label class="field-label answer-label" for="answerInput">粘贴电脑 B 的回应码</label>
+          <div class="code-wrap"><textarea id="answerInput" class="code-field" rows="3" placeholder="把回应码粘贴到这里"></textarea><button id="connectBtn" class="copy-button connect-copy" type="button">连接</button></div>
+        </article>
+
+        <div class="pair-connector" aria-hidden="true"><span>配对</span><i></i><i></i><i></i><span>直连</span></div>
+
+        <article class="flow-card joiner-card">
+          <div class="card-heading">
+            <span class="step-number">02</span>
+            <div><p class="card-kicker">加入方 · 电脑 B</p><h2>回一声“收到”</h2></div>
+          </div>
+          <p class="card-description">把电脑 A 发来的连接码贴进来，生成一段回应码，再发回给电脑 A。</p>
+          <label class="field-label" for="offerInput">粘贴电脑 A 的连接码</label>
+          <div class="code-wrap"><textarea id="offerInput" class="code-field" rows="4" placeholder="把连接码粘贴到这里"></textarea><button id="answerBtn" class="copy-button connect-copy" type="button">生成回应</button></div>
+          <label class="field-label answer-label" for="answerOutput">发送这段回应码给电脑 A</label>
+          <div class="code-wrap"><textarea id="answerOutput" class="code-field" rows="3" readonly placeholder="生成回应后会出现在这里"></textarea><button id="copyAnswerBtn" class="copy-button" type="button" disabled>复制</button></div>
+          <div class="helper-note"><span class="helper-icon">↗</span><span>连接码只负责“牵线”，不会包含你的文件。</span></div>
+        </article>
+      </section>
+
+      <section id="transferPanel" class="transfer-panel is-locked" aria-labelledby="transferTitle">
+        <div class="transfer-heading">
+          <div><p class="card-kicker">03 · 已配对后</p><h2 id="transferTitle">把文件放进来</h2></div>
+          <span class="transfer-lock" id="transferLock">等待连接</span>
+        </div>
+        <div class="transfer-grid">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="选择或拖入文件">
+            <input id="fileInput" type="file" multiple>
+            <div class="drop-icon"><span>+</span></div>
+            <strong>拖入文件，或者点击选择</strong>
+            <p>任意格式 · 文件只在两台设备之间流动</p>
+            <span class="drop-cta">选择文件</span>
+          </div>
+          <div class="queue-column">
+            <div class="queue-header"><span>发送队列</span><span id="queueCount">0 个文件</span></div>
+            <div id="queueList" class="queue-list empty-state"><span>还没有选择文件</span></div>
+            <button id="sendBtn" class="send-button" type="button" disabled><span>发送文件</span><span class="send-icon">↗</span></button>
+          </div>
+        </div>
+        <div id="transferActivity" class="activity-wrap" hidden>
+          <div class="activity-header"><span>传输动态</span><span id="activitySummary"></span></div>
+          <div id="activityList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <section class="received-section" aria-labelledby="receivedTitle">
+        <div class="section-heading"><div><p class="card-kicker">INBOX · 自动出现</p><h2 id="receivedTitle">收到的文件</h2></div><span id="receivedCount" class="count-label">0 个文件</span></div>
+        <div id="receivedList" class="received-list empty-state"><div class="inbox-illustration" aria-hidden="true">↓</div><span>连接后，收到的文件会出现在这里</span></div>
+      </section>
+
+      <section class="how-section">
+        <div class="how-intro"><p class="card-kicker">HOW IT WORKS</p><h2>三步，够简单。</h2><p>不需要安装应用，不需要注册账号。两台电脑打开这个页面，交换连接码，就可以开始。</p></div>
+        <div class="how-steps"><div><span>1</span><strong>打开同一链接</strong><p>在两台电脑的浏览器中打开 PairLink。</p></div><div><span>2</span><strong>交换连接码</strong><p>A 创建，B 回应，A 完成连接。</p></div><div><span>3</span><strong>拖入文件发送</strong><p>文件经过加密直连，收到后即可下载。</p></div></div>
+      </section>
+    </main>
+
+    <footer><span>PairLink / direct by design</span><span>WebRTC · 本地浏览器传输</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

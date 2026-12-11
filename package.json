@@ -1,0 +1,19 @@
+{
+  "name": "pairlink-desktop",
+  "version": "1.0.0",
+  "description": "PairLink 文件直传桌面版",
+  "author": "PairLink",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {"start": "electron .", "build": "electron-builder --win portable --x64", "test": "node tests/transfer.cjs"},
+  "devDependencies": {"electron": "45.4.1", "electron-builder": "26.18.0", "playwright-core": "1.65.1"},
+  "build": {
+    "appId": "local.pairlink.desktop",
+    "productName": "PairLink",
+    "asar": true,
+    "directories": {"output": "release"},
+    "files": ["main.cjs", "ui/**/*", "assets/icon.ico", "assets/icon.png", "package.json"],
+    "win": {"target": [{"target": "portable", "arch": ["x64"]}], "icon": "assets/icon.ico", "signAndEditExecutable": true},
+    "portable": {"artifactName": "PairLink-1.0.0-Windows-x64.exe", "requestExecutionLevel": "user"}
+  }
+}
