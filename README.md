@@ -4,6 +4,8 @@
 
 [打开网页版](https://pairlink-transfer.blithedove512.chatgpt.site) · [下载 Windows x64 免安装版](https://github.com/zt97152023-ai/PairLink/releases/latest) · [桌面版使用说明](docs/windows-guide.txt)
 
+![PairLink 桌面版的文件直传和连接码界面](docs/pairlink.png)
+
 ## 第一次传文件
 
 1. 两台电脑都打开网页版或桌面版。两端可以混用。
